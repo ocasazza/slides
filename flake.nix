@@ -14,20 +14,23 @@
       {
         devShell = pkgs.mkShell {
           packages = with pkgs; [
-            nodePackages_live-server
+            nodejsPackages_latest.nodejs
+            (pkgs.nodejsPackages."live-server")
           ];
 
           shellHook = ''
             echo "🎬 Presentation server ready"
-            echo "   Run: npx live-server --port=8765"
-            echo "   Or:  just run"
+            echo "   Run: just run"
           '';
         };
 
         apps.default = flake-utils.lib.mkApp {
           drv = pkgs.writeShellApplication {
             name = "presentation";
-            runtimeInputs = with pkgs; [ nodePackages_live-server ];
+            runtimeInputs = with pkgs; [
+              nodejsPackages_latest.nodejs
+              (pkgs.nodejsPackages."live-server")
+            ];
             text = ''
               live-server --port=8765
             '';
