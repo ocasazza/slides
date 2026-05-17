@@ -1,0 +1,10 @@
+<h2 class="text-exo">git-fleet-runner</h2>
+<p class="exo-subtitle">The infrastructure behind the pipeline</p>
+<div class="exo-body">
+  <exo-bullet n="01" term="Self-hosted runners">3x Mac Minis running ephemeral GitHub Actions runners &mdash; no reliance on GitHub-hosted compute</exo-bullet>
+  <exo-bullet n="02" term="Isolation">code signing certificates stay on the runners &mdash; no key distribution, no credential sprawl</exo-bullet>
+  <exo-bullet n="03" term="Declarative infrastructure">entire cluster defined declaratively Nix &mdash; runner config, code signing, networking, storage</exo-bullet>
+  <exo-bullet n="04" term="Cluster networking">Thunderbolt 5 mesh (80Gbps) for inter-node services &mdash; 10G ethernet to NFS for storage</exo-bullet>
+  <exo-bullet n="05" term="Observability">Grafana &mdash; Prometheus &mdash; Thanos &mdash; Loki &mdash; runner metrics, cluster health, job monitoring</exo-bullet>
+  <exo-footer>The runners are managed the same way we manage the fleet &mdash; as code.</exo-footer>
+</div>

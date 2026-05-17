@@ -1,0 +1,273 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap');
+
+/* ============================================================
+   REVEAL.JS THEME OVERRIDES
+   ============================================================ */
+:root {
+  --r-background-color: #000000;
+  --r-main-color: #E3E3E3;
+  --r-heading-color: #E8C820;
+  --r-heading-font: 'Fira Code', 'SF Mono', 'Monaco', 'Consolas', monospace;
+  --r-main-font: 'Fira Code', 'SF Mono', 'Monaco', 'Consolas', monospace;
+  --r-main-font-size: 18px;
+  --r-heading-text-transform: uppercase;
+  --r-heading-letter-spacing: 0.05em;
+  --r-link-color: #E8C820;
+  --r-link-color-hover: #F5D82A;
+  --r-code-font: 'Fira Code', 'SF Mono', monospace;
+  --r-heading1-size: 36px;
+  --r-heading2-size: 27px;
+  --r-heading3-size: 20px;
+}
+
+.reveal-viewport { background: #000000 !important; }
+.reveal { font-family: 'Fira Code', 'SF Mono', 'Monaco', 'Consolas', monospace; letter-spacing: 0.02em; color: #E3E3E3; }
+
+/* Specificity boost — let Tailwind color classes override reveal.js theme */
+.reveal .slides .text-exo { color: #E8C820; }
+.reveal .slides .text-exo-fg { color: #E3E3E3; }
+.reveal .slides .text-exo-dim { color: #555555; }
+.reveal .slides .text-exo-muted { color: #8C8C8C; }
+.reveal .slides .text-exo-red { color: #DC2626; }
+.reveal .slides .text-exo-green { color: #4ADE80; }
+.reveal .slides .text-exo-light { color: #8C8C8C; }
+.reveal .slides .text-sdgr { color: #2C5FA8; }
+
+.reveal h1, .reveal h2, .reveal h3 {
+  font-family: 'Fira Code', 'SF Mono', 'Monaco', 'Consolas', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  text-shadow: none;
+}
+.reveal pre { box-shadow: none; }
+.reveal pre code { max-height: 500px; padding: 1em; font-family: 'Fira Code', 'SF Mono', monospace; }
+.reveal section { font-size: 16px; }
+.reveal .slide-number { font-size: 0.5em; color: #E8C820; }
+.reveal .progress { color: #555555; }
+.reveal .progress span { background: #555555; }
+.reveal code { font-family: 'Fira Code', 'SF Mono', monospace; color: #E8C820; }
+.reveal a { color: #E8C820; }
+.reveal a:hover { color: #FFED00; }
+
+/* ============================================================
+   DESIGN SYSTEM — COMPONENT CLASSES
+   ============================================================ */
+
+/* Container for slide content */
+.exo-body { text-align: left; max-width: 720px; margin: 30px auto 0; }
+
+/* Numbered bullet item */
+exo-bullet { display: block; }
+.exo-bullet { font-size: 14px; margin-bottom: 1.25rem; }
+
+/* Footer text with border-top separator */
+exo-footer { display: block; }
+.exo-footer {
+  font-size: 11px;
+  color: #8C8C8C;
+  margin-top: 30px;
+  border-top: 1px solid #333333;
+  padding-top: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Subtitle / annotation text */
+.exo-subtitle {
+  font-size: 13px;
+  color: #8C8C8C;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Terminal code block container */
+exo-terminal { display: block; }
+.exo-terminal {
+  background: #0d1117;
+  border: 1px solid #333333;
+  border-radius: 6px;
+  padding: 0.6em 1em;
+  text-align: left;
+}
+
+/* Label above terminal content */
+.exo-terminal-label {
+  color: #E8C820;
+  font-size: 7px;
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Highlighted callout box */
+.exo-callout {
+  font-size: 13px;
+  border: 1px solid;
+  border-radius: 6px;
+  padding: 0.4em 0.8em;
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Code block */
+exo-code { display: block; }
+.exo-code { font-family: 'Fira Code', 'SF Mono', monospace; color: #E3E3E3; font-size: 9px; }
+.exo-code-pre { margin: 0; background: none; box-shadow: none; }
+.exo-code-pre .exo-code { font-size: 10px; background: none; }
+.exo-code-standalone { background: #0d1117; border: 1px solid #333333; border-radius: 6px; padding: 1em; text-align: left; }
+.exo-code-standalone .exo-code-pre .exo-code { font-size: 11px; }
+
+/* Side-by-side comparison card */
+.exo-comparison-card {
+  background: linear-gradient(180deg, rgba(36,36,36,0.95) 0%, rgba(26,26,26,0.98) 100%);
+  border: 1px solid;
+  border-radius: 6px;
+  padding: 1.2em;
+}
+
+/* List item inside comparison card */
+.exo-comparison-item {
+  font-size: 14px;
+  margin: 0.5rem 0;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid #242424;
+}
+
+/* Pipeline flow step box */
+.exo-pipeline-step {
+  background: rgba(232,200,32,0.08);
+  border: 1px solid rgba(232,200,32,0.4);
+  border-radius: 6px;
+  padding: 0.4em 0.7em;
+  text-align: center;
+  min-width: 90px;
+}
+
+/* Phase indicator pill (base) */
+.exo-phase {
+  padding: 0.2em 0.6em;
+  border-radius: 4px;
+  font-size: 7px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-family: 'Fira Code', monospace;
+}
+.exo-phase-active { background: #E8C820; color: #000; }
+.exo-phase-done { background: #242424; color: #4ADE80; border: 1px solid #333; }
+.exo-phase-pending { background: #242424; color: #555; border: 1px solid #333; }
+
+/* Phase indicator bar (flex container) */
+exo-phase-bar { display: block; }
+.exo-phase-bar {
+  display: flex;
+  justify-content: center;
+  gap: 0.375rem;
+  margin-bottom: 1.25rem;
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+
+/* Custom fragment animations */
+.fragment.fade-up {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+}
+.fragment.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fragment.fade-up-glow {
+  opacity: 0;
+  transform: translateY(12px);
+  will-change: opacity, transform, box-shadow;
+  transition: opacity 0.45s ease-out, transform 0.45s ease-out, box-shadow 0.45s ease-out;
+  transform: translateZ(0);
+}
+.fragment.fade-up-glow.visible {
+  opacity: 1;
+  transform: translateY(0);
+  box-shadow: 0 0 16px rgba(232, 200, 32, 0.15);
+}
+
+/* Shooting star particles (spawned by JS) */
+.shooting-star {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+}
+
+/* SVG graph link animation */
+@keyframes flowAnimation { to { stroke-dashoffset: -16; } }
+.graph-link { stroke-dasharray: 8, 8; animation: flowAnimation 1s linear infinite; }
+
+/* ============================================================
+   FIXED UI ELEMENTS
+   ============================================================ */
+
+/* Full-bleed slides (e.g. Grafana panels) — remove all reveal.js padding/centering */
+.reveal .slides section.exo-fullbleed {
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  top: 0 !important;
+  left: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+  transform: none !important;
+}
+/* Override reveal's centering layout for fullbleed vertical stacks */
+.reveal .slides section .exo-fullbleed {
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  top: 0 !important;
+  left: 0 !important;
+}
+
+/* Navigation arrows — small and tucked into corner */
+.reveal .controls { transform: scale(0.35); transform-origin: bottom right; bottom: 30px; right: 10px; }
+.reveal .controls button { color: #E8C820 !important; }
+
+/* Company footer */
+#sdgr-footer {
+  position: fixed;
+  bottom: 12px;
+  right: 60px;
+  font-family: 'Fira Code', monospace;
+  font-size: 14px;
+  color: #5B8FD8;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  z-index: 100;
+  opacity: 0.5;
+}
+
+/* Elapsed timer */
+#exo-timer {
+  position: fixed;
+  bottom: 12px;
+  left: 20px;
+  font-family: 'Fira Code', monospace;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  z-index: 100;
+  opacity: 0.6;
+}
+#exo-timer span { font-size: 16px; }

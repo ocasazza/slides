@@ -1,0 +1,43 @@
+<h2 class="text-exo">The Workflow</h2>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:12px; padding:0 40px; align-items:center; justify-items:center;">
+  <!-- LEFT: Bullets -->
+  <div class="exo-body" style="font-size:0.85em;">
+    <exo-bullet class="fragment fade-up" data-fragment-index="1" n="01" term="fleet-recipes">AutoPkg recipes for building and signing macOS packages &mdash; S3 + pull requests</exo-bullet>
+    <exo-bullet class="fragment fade-up" data-fragment-index="2" n="02" term="Local preview"><code class="text-exo">just dry-run</code> simulates deployment before you push &mdash; nothing changes</exo-bullet>
+    <exo-bullet class="fragment fade-up" data-fragment-index="3" n="03" term="CI validation">automated dry-run on every push &mdash; YAML lint &mdash; schema check &mdash; deployment simulation</exo-bullet>
+    <exo-bullet class="fragment fade-up" data-fragment-index="4" n="04" term="Peer review">CODEOWNERS &mdash; branch protection &mdash; required reviewers &mdash; human approval to merge</exo-bullet>
+  </div>
+  <!-- RIGHT: Pipeline steps (vertical flow) -->
+  <div class="flex flex-col items-center gap-0">
+    <div class="fragment fade-up flex items-center gap-1" data-fragment-index="1">
+      <div class="exo-pipeline-step"><div class="text-xs text-exo-dim uppercase tracking-widest">01</div><div class="text-[0.62em] text-exo font-bold">BRANCH</div></div>
+      <div class="text-exo-medium text-xl px-0.5">&rarr;</div>
+      <div class="exo-pipeline-step"><div class="text-xs text-exo-dim uppercase tracking-widest">02</div><div class="text-[0.62em] text-exo font-bold">CHANGE YAML</div></div>
+    </div>
+    <div class="fragment fade-up text-exo-medium text-xl" data-fragment-index="2">&darr;</div>
+    <div class="fragment fade-up flex items-center" data-fragment-index="2">
+      <div class="exo-pipeline-step"><div class="text-xs text-exo-dim uppercase tracking-widest">03</div><div class="text-[0.62em] text-exo font-bold">DRY-RUN LOCALLY</div></div>
+    </div>
+    <div class="fragment fade-up text-exo-medium text-xl" data-fragment-index="3">&darr;</div>
+    <div class="fragment fade-up flex items-center" data-fragment-index="3">
+      <div class="bg-exo/[0.12] border border-exo/60 rounded-md py-1.5 px-3 text-center min-w-[90px] shadow-[0_0_8px_rgba(232,200,32,0.15)]">
+        <div class="text-xs text-exo-dim uppercase tracking-widest">04</div><div class="text-[0.62em] text-exo font-bold">CI VALIDATES</div>
+      </div>
+    </div>
+    <div class="fragment fade-up text-exo-medium text-xl" data-fragment-index="4">&darr;</div>
+    <div class="fragment fade-up flex items-center gap-1" data-fragment-index="4">
+      <div class="exo-pipeline-step"><div class="text-xs text-exo-dim uppercase tracking-widest">05</div><div class="text-[0.62em] text-exo font-bold">PR + REVIEW</div></div>
+      <div class="text-exo-medium text-xl px-0.5">&rarr;</div>
+      <div class="bg-exo-green/10 border border-exo-green/50 rounded-md py-1.5 px-3 text-center min-w-[90px]">
+        <div class="text-xs text-exo-dim uppercase tracking-widest">06</div><div class="text-[0.62em] text-exo-green font-bold">MERGE</div>
+      </div>
+      <div class="text-exo-medium text-xl px-0.5">&rarr;</div>
+      <div class="bg-exo-green/[0.15] border border-exo-green rounded-md py-1.5 px-3 text-center min-w-[90px] shadow-[0_0_15px_rgba(74,222,128,0.3)]">
+        <div class="text-xs text-exo-dim uppercase tracking-widest">07</div><div class="text-[0.62em] text-exo-green font-bold">DEPLOYED</div>
+      </div>
+    </div>
+  </div>
+</div>
+<exo-footer>
+  Dry-run on branches, deploy on main &mdash; nothing gets to production without passing all three checks
+</exo-footer>

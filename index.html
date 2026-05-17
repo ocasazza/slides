@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fleet DM: Developer Operations — IT Summit 2026</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css">
+  <link rel="stylesheet" href="slides.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            exo: { DEFAULT: '#E8C820', bright: '#FFED00', glow: '#F5D82A' },
+            'exo-black': '#1A1A1A',
+            'exo-dark': '#242424',
+            'exo-medium': '#333333',
+            'exo-grid': '#3A3A3A',
+            'exo-light': '#8C8C8C',
+            'exo-fg': '#E3E3E3',
+            'exo-red': '#DC2626',
+            'exo-green': '#4ADE80',
+            'exo-muted': '#8C8C8C',
+            'exo-dim': '#555555',
+            'exo-term': '#0d1117',
+            'sdgr': '#2C5FA8',
+          },
+          fontFamily: {
+            mono: ["'Fira Code'", "'SF Mono'", "'Monaco'", "'Consolas'", 'monospace'],
+          },
+          fontSize: { xxs: '0.42em' },
+        },
+      },
+    }
+  </script>
+  <script src="components.js"></script>
+  <script src="plugin-exo-slides.js"></script>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+  <!-- ACT 1: FOUNDATION -->
+  <section data-src="slides/summit26/01-title.html"></section>
+  <section data-src="slides/summit26/02-agenda.html"></section>
+  <section data-src="slides/summit26/03-what-is-mdm.html"></section>
+  <section data-src="slides/summit26/04-current-mdm-landscape.html"></section>
+  <section data-src="slides/summit26/05-fleetdm.html" data-auto-animate></section>
+  <section data-src="slides/summit26/06-policy-process-procedure.html"></section>
+  <section data-src="slides/summit26/07-data-and-desire-paths.html" data-auto-animate></section>
+
+  <!-- ACT 2: WHY FLEETDM & HOW IT WORKS -->
+  <section data-src="slides/summit26/08-the-repo.html"></section>
+  <section data-src="slides/summit26/09-workflow.html"></section>
+  <section data-src="slides/summit26/10-fleet-runner.html"></section>
+  <section>
+    <section class="exo-fullbleed" data-src="slides/summit26/09a-live-cluster.html"></section>
+    <section class="exo-fullbleed" data-src="slides/summit26/09b-live-seaweedfs.html"></section>
+    <section class="exo-fullbleed" data-src="slides/summit26/09c-live-power.html"></section>
+    <section class="exo-fullbleed" data-src="slides/summit26/09d-live-network.html"></section>
+    <section class="exo-fullbleed" data-src="slides/summit26/09e-live-seaweedfs-detail.html"></section>
+  </section>
+
+  <!-- ACT 3: DEMO -->
+  <section data-src="slides/summit26/11-demo.html"></section>
+  <section>
+    <section class="exo-fullbleed" data-src="slides/summit26/12a-workflow-diff.html"></section>
+    <section class="exo-fullbleed" data-src="slides/summit26/12b-workflow-pr.html"></section>
+    <section class="exo-fullbleed" data-src="slides/summit26/12b2-workflow-env.html"></section>
+    <section class="exo-fullbleed" data-src="slides/summit26/12c-workflow-ci.html"></section>
+  </section>
+
+  <!-- ACT 4: FUTURE & CONCLUSION -->
+  <section data-src="slides/summit26/13-whats-next.html"></section>
+  <section data-src="slides/summit26/14-takeaways.html"></section>
+  <section data-src="slides/summit26/15-qna.html"></section>
+
+</div>
+</div>
+
+<div id="sdgr-footer">Schr&ouml;dinger IT Operations</div>
+<div id="exo-timer"><span>00:00</span> elapsed</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+  ExoSlides.load().then(function() {
+    Reveal.initialize({
+      hash: true,
+      slideNumber: true,
+      transition: 'slide',
+      backgroundTransition: 'fade',
+      center: true,
+      width: '100%',
+      height: '100%',
+      disableLayout: false,
+      autoAnimateDuration: 0.5,
+    });
+  });
+</script>
+<script src="slides.js"></script>
+</body>
+</html>
